@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Console eCommerce</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+    <header class="hero">
+        <div class="hero__text">
+            <p class="eyebrow">Console eCommerce</p>
+            <h1>Pilotez vos articles et categories sans quitter le navigateur</h1>
+            <p class="lede">
+                Visualisez, filtrez et creez des articles exposes par Spring Data REST. Les donnees se rechargent a la
+                volee et les actions REST sont accessibles en un clic.
+            </p>
+            <div class="hero__pills">
+                <span class="pill" id="pill-articles">- articles</span>
+                <span class="pill" id="pill-stock">- unites en stock</span>
+                <span class="pill" id="pill-value">- valeur</span>
+            </div>
+        </div>
+        <div class="hero__card">
+            <div class="card__header">
+                <div class="dot"></div>
+                <span>Etat API</span>
+            </div>
+            <div class="status" id="api-status">En attente...</div>
+            <div class="meta">
+                <div>
+                    <p class="label">Endpoint Articles</p>
+                    <p class="value">/ecommerce</p>
+                </div>
+                <div>
+                    <p class="label">Projection</p>
+                    <p class="value">articleDto</p>
+                </div>
+                <div>
+                    <p class="label">Docs</p>
+                    <p class="value">/docs-ui</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="grid">
+        <section class="panel">
+            <div class="panel__header">
+                <div>
+                    <p class="eyebrow">Parcours rapide</p>
+                    <h2>Filtrer & explorer</h2>
+                </div>
+                <button class="ghost" id="refresh-btn" type="button">Rafraichir</button>
+            </div>
+            <form class="form" id="filters-form">
+                <label class="field">
+                    <span>Recherche (description)</span>
+                    <input type="search" name="search" id="search-input" placeholder="Ex: laptop, station..." autocomplete="off">
+                </label>
+                <label class="field">
+                    <span>Categorie</span>
+                    <select name="category" id="category-filter">
+                        <option value="all">Toutes les categories</option>
+                    </select>
+                </label>
+            </form>
+            <div class="tips">
+                <p class="label">Tips</p>
+                <ul>
+                    <li>La projection <code>articleDto</code> expose les colonnes <strong>desc, price, quant, cat</strong>.</li>
+                    <li>Supprimez ou creez un article ici, et l'API REST repond immediatement.</li>
+                    <li>Un lien direct vers la ressource HAL est disponible sur chaque carte.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="panel">
+            <p class="eyebrow">Creer</p>
+            <h2>Nouvel article</h2>
+            <form class="form" id="create-form">
+                <label class="field">
+                    <span>Description</span>
+                    <input type="text" name="description" required placeholder="Imprimante Laser X">
+                </label>
+                <div class="double">
+                    <label class="field">
+                        <span>Prix</span>
+                        <input type="number" name="price" step="0.01" min="0" required placeholder="349.99">
+                    </label>
+                    <label class="field">
+                        <span>Quantite</span>
+                        <input type="number" name="quantity" min="0" required placeholder="10">
+                    </label>
+                </div>
+                <label class="field">
+                    <span>Categorie</span>
+                    <select name="categoryId" id="category-input" required>
+                        <option value="" disabled selected>Choisir une categorie</option>
+                    </select>
+                </label>
+                <div class="actions">
+                    <button class="primary" type="submit">Publier</button>
+                    <p class="muted">Les enregistrements sont persistes via Spring Data REST</p>
+                </div>
+                <p class="error" id="form-error" hidden></p>
+            </form>
+        </section>
+    </section>
+
+    <section class="panel panel--wide">
+        <div class="panel__header">
+            <div>
+                <p class="eyebrow">Inventaire</p>
+                <h2>Articles</h2>
+                <p class="muted" id="results-info"></p>
+            </div>
+            <div class="toggles">
+                <label class="toggle">
+                    <input type="checkbox" id="toggle-stock" checked>
+                    <span>Montrer le stock</span>
+                </label>
+                <label class="toggle">
+                    <input type="checkbox" id="toggle-value" checked>
+                    <span>Montrer la valeur</span>
+                </label>
+            </div>
+        </div>
+        <div class="articles" id="articles"></div>
+        <div class="empty" id="empty-state" hidden>
+            <div class="icon">!</div>
+            <p>Aucun article trouve avec ce filtre.</p>
+            <button class="ghost" id="clear-filters" type="button">Reinitialiser les filtres</button>
+        </div>
+    </section>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<noscript>
+    <div class="noscript">
+        Activez JavaScript pour utiliser l'interface.
+    </div>
+</noscript>
+
+<script src="app.js"></script>
+</body>
+</html>
